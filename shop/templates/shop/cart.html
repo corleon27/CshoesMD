@@ -1,0 +1,27 @@
+
+{% extends "shop/base.html" %}
+{% block title %}Coș{% endblock %}
+{% block content %}
+<h1>Coșul tău</h1>
+{% if cart|length == 0 %}
+  <p>Coșul este gol.</p>
+{% else %}
+  <table class="table">
+    <tr><th>Produs</th><th>Mărime</th><th>Cantitate</th><th>Subtotal</th></tr>
+    {% for item in cart.items %}
+    <tr>
+      <td>{{ item.name }}</td>
+      <td>{{ item.size }}</td>
+      <td>{{ item.quantity }}</td>
+      <td>{{ item.subtotal }} RON</td>
+    </tr>
+    {% endfor %}
+  </table>
+  <p class="total"><b>Total: {{ cart.total }} RON</b></p>
+  {% if request.user.is_authenticated %}
+    <a class="btn" href="{% url 'checkout' %}">Finalizează comanda</a>
+  {% else %}
+    <p>Te rugăm să te <a href="/accounts/login/">autentifici</a> sau <a href="/register/">înregistrezi</a> pentru a finaliza comanda.</p>
+  {% endif %}
+{% endif %}
+{% endblock %}

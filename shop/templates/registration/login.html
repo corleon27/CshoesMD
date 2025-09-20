@@ -1,0 +1,12 @@
+
+{% extends "shop/base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<h1>Autentificare</h1>
+<form method="post" class="form">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit" class="btn">Intră</button>
+</form>
+<p>Nu ai cont? <a href="/register/">Înregistrează-te</a></p>
+{% endblock %}

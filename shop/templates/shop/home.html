@@ -1,0 +1,20 @@
+
+{% extends "shop/base.html" %}
+{% block title %}Acasă{% endblock %}
+{% block content %}
+<h1 class="hero-title">👟 Bine ai venit la <span>CshoesMD</span> 👟</h1>
+<div class="grid">
+  {% for category in categories %}
+  <a class="card" href="{% url 'category_detail' category.slug %}">
+    {% if category.image %}
+      <img src="{{ category.image.url }}" alt="{{ category.name }}">
+    {% else %}
+      <img src="https://source.unsplash.com/600x400/?{{ category.name|urlencode }},shoes" alt="{{ category.name }}">
+    {% endif %}
+    <h3>{{ category.name }}</h3>
+  </a>
+  {% empty %}
+  <p>Nu există categorii încă.</p>
+  {% endfor %}
+</div>
+{% endblock %}

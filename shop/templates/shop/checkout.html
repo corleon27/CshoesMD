@@ -1,0 +1,12 @@
+
+{% extends "shop/base.html" %}
+{% block title %}Checkout{% endblock %}
+{% block content %}
+<h1>Finalizează comanda</h1>
+<form method="post" class="form">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <p><b>Total: {{ cart.total }} RON</b></p>
+  <button type="submit" class="btn">Trimite comanda</button>
+</form>
+{% endblock %}

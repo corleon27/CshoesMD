@@ -1,0 +1,42 @@
+
+{% extends "shop/base.html" %}
+{% block title %}{{ product.name }}{% endblock %}
+{% block content %}
+<div class="product-page">
+  <div class="product-image">
+    {% if product.image %}
+      <img src="{{ product.image.url }}" alt="{{ product.name }}">
+    {% else %}
+      <img src="https://source.unsplash.com/800x600/?{{ product.name|urlencode }},sneakers" alt="{{ product.name }}">
+    {% endif %}
+  </div>
+  <div class="product-info">
+    <h1>{{ product.name }}</h1>
+    <p class="price">{{ product.price }} RON</p>
+    <p>{{ product.description }}</p>
+    <form method="post">
+      {% csrf_token %}
+      <h3>Alege mărimea:</h3>
+      <div class="sizes">
+        {% for s in product.sizes.all %}
+          {% if s.in_stock %}
+            <label class="size-option">
+              <input type="radio" name="size" value="{{ s.size }}" required>
+              <span>{{ s.size }}</span>
+            </label>
+          {% else %}
+            <label class="size-option disabled">
+              <input type="radio" disabled>
+              <span>{{ s.size }}</span>
+            </label>
+          {% endif %}
+        {% endfor %}
+      </div>
+      <label>Cantitate:
+        <input type="number" name="qty" value="1" min="1">
+      </label>
+      <button type="submit" class="btn">Adaugă în coș</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

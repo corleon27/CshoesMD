@@ -1,0 +1,32 @@
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <title>{{ brand }} - {% block title %}{% endblock %}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+<header class="navbar">
+  <a class="logo" href="/">CshoesMD 👟</a>
+  <nav>
+    <a href="/">Acasă</a>
+    <a href="/categories/">Categorii</a>
+    <a href="/cart/">Coș 🛒</a>
+    {% if request.user.is_authenticated %}
+      <span>Bun venit, {{ request.user.username }}!</span>
+      <a href="/accounts/logout/">Logout</a>
+    {% else %}
+      <a href="/accounts/login/">Login</a>
+      <a href="/register/">Înregistrare</a>
+    {% endif %}
+    <a href="/admin/">Admin</a>
+  </nav>
+</header>
+<main class="container">
+  {% block content %}{% endblock %}
+</main>
+<footer class="footer">© 2025 CshoesMD. Toate drepturile rezervate.</footer>
+</body>
+</html>
